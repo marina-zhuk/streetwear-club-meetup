@@ -1,65 +1,100 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { HeroSection } from "@/components/HeroSection";
+import { PerkCard } from "@/components/PerkCard";
+import { DropCard } from "@/components/DropCard";
+import { MeetupCard } from "@/components/MeetupCard";
+import { drops } from "@/data/drops";
+import { meetups } from "@/data/meetups";
+import { perks } from "@/data/perks";
+import { useLanguage } from "@/hooks/useLanguage";
+
+const valueCards = [
+  {
+    title: "Community before sales",
+    titleRu: "Комьюнити до продаж",
+    body: "Collect intent through meetups, saved drops, referrals, and style data before a launch.",
+    bodyRu:
+      "Собирай интерес через встречи, сохраненные дропы, приглашения и данные о стиле до запуска.",
+  },
+  {
+    title: "Telegram-native funnel",
+    titleRu: "Воронка внутри Telegram",
+    body: "A Mini App layer that can later connect to Bot API, webhooks, CRM, or Google Sheets.",
+    bodyRu:
+      "Mini App-слой, который позже можно связать с Bot API, вебхуками, CRM или Google Sheets.",
+  },
+  {
+    title: "Demand testing",
+    titleRu: "Тест спроса",
+    body: "Brands can see which city, style profile, event, and product concept gets warm signals.",
+    bodyRu:
+      "Бренд видит, какой город, профиль стиля, событие и концепт продукта дают теплые сигналы.",
+  },
+];
 
 export default function Home() {
+  const { pick } = useLanguage();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-6">
+      <HeroSection />
+
+      <section className="grid gap-3 lg:grid-cols-[1fr_1fr_1fr]">
+        {valueCards.map((card, index) => (
+          <article
+            key={card.title}
+            className={`rounded-[24px] border p-4 ${
+              index === 1
+                ? "border-[#78e3ff]/30 bg-[#78e3ff]/10"
+                : "border-white/10 bg-white/[0.05]"
+            }`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <p className="font-mono text-xs font-black text-zinc-500">
+              0{index + 1}
+            </p>
+            <h2 className="mt-3 text-2xl font-black leading-none">
+              {pick(card.title, card.titleRu)}
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-zinc-300">
+              {pick(card.body, card.bodyRu)}
+            </p>
+          </article>
+        ))}
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-2">
+        <MeetupCard meetup={meetups[0]} />
+        <DropCard drop={drops[0]} />
+      </section>
+
+      <section>
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-black uppercase text-[#c8ff3d]">
+              {pick("Perks preview", "Превью привилегий")}
+            </p>
+            <h2 className="mt-2 text-3xl font-black leading-none">
+              {pick(
+                "Loyalty that gives reasons to return",
+                "Лояльность, к которой хочется возвращаться",
+              )}
+            </h2>
+          </div>
+          <Link
+            href="/club"
+            className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black text-zinc-200 transition duration-200 active:scale-[0.98]"
           >
-            Documentation
-          </a>
+            {pick("Club profile", "Профиль клуба")}
+          </Link>
         </div>
-      </main>
+        <div className="grid gap-3 md:grid-cols-2">
+          {perks.slice(0, 4).map((perk) => (
+            <PerkCard key={perk.id} perk={perk} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

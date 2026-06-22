@@ -1,36 +1,180 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Streetwear Club Meetup
 
-## Getting Started
+Streetwear Club Meetup is a portfolio-ready Telegram Mini App style MVP designed for fashion and streetwear brands.
 
-First, run the development server:
+The project demonstrates how brands can build community engagement around meetups, drops, loyalty systems, referrals, and audience segmentation.
+
+---
+
+## Features
+
+* Club onboarding
+* Style profile quiz
+* Meetups
+* Product drops
+* Loyalty points
+* Referral system
+* Admin dashboard
+* Business proposal page
+* localStorage persistence for demo state
+* Telegram Mini App-ready UI structure
+
+---
+
+## Tech Stack
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* App Router
+* localStorage
+
+---
+
+## Run Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```txt
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Variables
 
-## Deploy on Vercel
+Copy:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cp .env.example .env.local
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fill values if needed.
+
+Required public demo values:
+
+```txt
+NEXT_PUBLIC_APP_NAME
+NEXT_PUBLIC_PUBLIC_APP_TITLE
+NEXT_PUBLIC_CONTACT_TELEGRAM
+```
+
+Optional future server-only value:
+
+```txt
+TELEGRAM_BOT_TOKEN
+```
+
+Do not commit real bot tokens or secrets.
+
+`TELEGRAM_BOT_TOKEN` must stay server-side only. Do not expose it through
+`NEXT_PUBLIC_*` variables or frontend components.
+
+---
+
+## Routes
+
+```txt
+/
+/onboarding
+/meetups
+/drops
+/club
+/invite
+/admin
+/proposal
+```
+
+---
+
+## Project Structure
+
+```txt
+src/app                 App Router pages
+src/components          reusable product UI components
+src/data                typed mock data
+src/hooks               localStorage state helpers
+public                  static portfolio/demo assets
+```
+
+Key data files:
+
+```txt
+src/data/meetups.ts
+src/data/drops.ts
+src/data/perks.ts
+src/data/quiz.ts
+src/data/adminMetrics.ts
+```
+
+Key localStorage state:
+
+```txt
+member profile
+quiz result
+points
+interested meetups
+saved meetups
+interested drops
+early access drops
+referral count
+```
+
+---
+
+## Deployment
+
+Deploy to:
+
+* Vercel
+
+Build must pass before deployment.
+
+Recommended Vercel flow:
+
+```bash
+npm run build
+npx vercel
+```
+
+For production:
+
+```bash
+npx vercel --prod
+```
+
+---
+
+## Notes
+
+This project uses mock data and localStorage.
+
+No real payments.
+
+No real database.
+
+No real brand assets.
+
+No frontend bot token usage.
+
+Suitable for portfolio, demos, and future client adaptation.

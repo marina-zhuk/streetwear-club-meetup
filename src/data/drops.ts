@@ -1,0 +1,73 @@
+import type { Drop } from "./types";
+
+export const drops: Drop[] = [
+  {
+    id: "signal-shell-jacket",
+    name: "Signal Shell Jacket",
+    nameRu: "Shell-куртка Signal",
+    category: "Outerwear",
+    categoryRu: "Верхняя одежда",
+    releaseDate: "July 26",
+    releaseDateRu: "26 июля",
+    priceRange: "$180-240",
+    status: "Early access",
+    statusRu: "Ранний доступ",
+    stockHint: "120 pieces planned",
+    stockHintRu: "Планируется 120 штук",
+    description:
+      "Water-resistant cropped shell with hidden pockets, contrast pullers, and removable sleeve patches.",
+    descriptionRu:
+      "Укороченная водостойкая куртка со скрытыми карманами, контрастными пуллерами и съемными патчами на рукавах.",
+    tags: ["outerwear", "technical", "limited run"],
+    tagsRu: ["верхняя одежда", "технологичность", "лимитированный тираж"],
+    heatScore: 87,
+    earlyAccessPoints: 360,
+    accent: "red",
+  },
+  {
+    id: "metro-cargo-denim",
+    name: "Metro Cargo Denim",
+    nameRu: "Карго-деним Metro",
+    category: "Pants",
+    categoryRu: "Брюки",
+    releaseDate: "August 8",
+    releaseDateRu: "8 августа",
+    priceRange: "$140-190",
+    status: "Waitlist",
+    statusRu: "Лист ожидания",
+    stockHint: "Demand test before production",
+    stockHintRu: "Тест спроса до производства",
+    description:
+      "Loose cargo denim with panel seams, washed graphite finish, and modular key loop hardware.",
+    descriptionRu:
+      "Свободный карго-деним с панельными швами, выстиранным графитовым финишем и модульной фурнитурой под ключи.",
+    tags: ["denim", "cargo", "hardware"],
+    tagsRu: ["деним", "карго", "фурнитура"],
+    heatScore: 74,
+    earlyAccessPoints: 280,
+    accent: "cyan",
+  },
+  {
+    id: "club-mark-hoodie",
+    name: "Club Mark Hoodie",
+    nameRu: "Худи Club Mark",
+    category: "Core",
+    categoryRu: "База",
+    releaseDate: "August 21",
+    releaseDateRu: "21 августа",
+    priceRange: "$90-130",
+    status: "Preview",
+    statusRu: "Превью",
+    stockHint: "Colorway voting open",
+    stockHintRu: "Открыто голосование за цвет",
+    description:
+      "Heavy cotton hoodie with tonal embroidery, short body fit, and club-only numbered label.",
+    descriptionRu:
+      "Плотное хлопковое худи с тональной вышивкой, укороченной посадкой и номерной биркой только для клуба.",
+    tags: ["hoodie", "embroidery", "member drop"],
+    tagsRu: ["худи", "вышивка", "дроп для участников"],
+    heatScore: 91,
+    earlyAccessPoints: 420,
+    accent: "lime",
+  },
+];
